@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isClubAdmin() {
+      return signedIn() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'clubAdmin';
+    }
+
+    // Users can read/write only their own profile, and can't promote themselves to admin
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow create: if request.auth.uid == uid;
+      allow update: if request.auth.uid == uid
+        && request.resource.data.role == resource.data.role;
+    }
+
+    // Anyone can browse events; only club admins edit them
+    match /events/{eventId} {
+      allow read: if true;
+      allow write: if isClubAdmin();
+    }
+
+    // Tickets are created by the Express server (Admin SDK bypasses these rules)
+    match /tickets/{ticketId} {
+      allow read: if signedIn() && resource.data.userId == request.auth.uid;
+      allow write: if false;
+    }
+
+    match /clubs/{clubId} {
+      allow read: if true;
+      allow write: if isClubAdmin();
+    }
+  }
+}

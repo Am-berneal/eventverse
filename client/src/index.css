@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+/* EventVerse design tokens (from the Stitch screens) */
+@theme {
+  --color-ink: #0b0b12;
+  --color-surface: #14141d;
+  --color-surface-2: #1c1c28;
+  --color-line: #2a2a3a;
+  --color-brand: #7c3aed;
+  --color-brand-soft: #a78bfa;
+  --color-neon: #c6ff3d;
+  --color-hot: #ff3d8b;
+  --color-muted: #9b9bb0;
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+html,
+body {
+  background: var(--color-ink);
+  color: #f4f4f8;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Reusable bits */
+@utility glass {
+  background: color-mix(in srgb, var(--color-surface) 80%, transparent);
+  border: 1px solid var(--color-line);
+  backdrop-filter: blur(14px);
+}
+
+@utility glow-brand {
+  box-shadow: 0 0 32px -6px color-mix(in srgb, var(--color-brand) 70%, transparent);
+}
+
+@utility glow-neon {
+  box-shadow: 0 0 28px -8px color-mix(in srgb, var(--color-neon) 70%, transparent);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.hero-bg {
+  background:
+    radial-gradient(60% 80% at 15% 0%, rgb(124 58 237 / 0.28), transparent 70%),
+    radial-gradient(50% 70% at 90% 30%, rgb(255 61 139 / 0.12), transparent 70%),
+    var(--color-ink);
+}
