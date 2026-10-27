@@ -7,8 +7,11 @@ import FeaturedEvent from "../components/FeaturedEvent";
 import PassCard from "../components/PassCard";
 import EventCard from "../components/EventCard";
 import ClubCard from "../components/ClubCard";
+import MobileHome from "../components/MobileHome";
+import ForYou from "../components/ForYou";
 import { useAuth } from "../context/AuthContext";
 import { categories, events, featuredEvent, clubs } from "../data/mockData";
+import { getEvent } from "../data/appData";
 
 const timeTabs = [
   { id: "today", label: "Today" },
@@ -32,14 +35,9 @@ export default function Home() {
     [category, timeTab]
   );
 
-  // Logged-out users are sent to login; logged-in users get a ticket.
-  // Swap the toast for `api(`/events/${event.id}/rsvp`, { method: "POST" })` once the server is running.
+  // Opens the event page, where the student can RSVP and get their QR pass
   const handleTicket = (event) => {
-    if (!user) {
-      toast("Log in to claim your pass 🎟️");
-      return navigate("/login");
-    }
-    toast.success(`You're in! Ticket for "${event.shortTitle || event.title}" saved 🎉`);
+    navigate(getEvent(event.id) ? `/events/${event.id}` : "/events/solar-rave");
   };
 
   const handleShare = async (event) => {
@@ -57,6 +55,12 @@ export default function Home() {
 
   return (
     <>
+      {/* Phones get the app-style feed from the Stitch mobile screen */}
+      <div className="md:hidden">
+        <MobileHome />
+      </div>
+
+      <div className="hidden md:block">
       {/* ───── Hero ───── */}
       <section className="hero-bg border-b border-line">
         <div className="mx-auto max-w-7xl px-4 pt-6 pb-10">
@@ -117,6 +121,13 @@ export default function Home() {
         <PassCard event={featuredEvent} userName={user?.displayName || "guest"} />
       </section>
 
+      {/* ───── AI picks ───── */}
+      {user && (
+        <section className="mx-auto max-w-7xl px-4 pb-12">
+          <ForYou />
+        </section>
+      )}
+
       {/* ───── Upcoming events ───── */}
       <section className="mx-auto max-w-7xl px-4 pb-14">
         <p className="flex items-center gap-1.5 text-[11px] font-bold tracking-widest text-neon uppercase">
@@ -174,6 +185,7 @@ export default function Home() {
           ))}
         </div>
       </section>
+      </div>
     </>
   );
 }

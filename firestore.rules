@@ -11,7 +11,8 @@ service cloud.firestore {
     // Users can read/write only their own profile, and can't promote themselves to admin
     match /users/{uid} {
       allow read: if signedIn();
-      allow create: if request.auth.uid == uid;
+      allow create: if request.auth.uid == uid
+        && request.resource.data.role in ['student', 'clubAdmin'];
       allow update: if request.auth.uid == uid
         && request.resource.data.role == resource.data.role;
     }

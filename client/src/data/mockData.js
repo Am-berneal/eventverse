@@ -3,7 +3,7 @@
 
 const img = (seed) => `https://picsum.photos/seed/${seed}/800/500`;
 
-export const campus = "Stanford Campus";
+export const campus = "Thapar University";
 
 export const categories = [
   { id: "all", label: "All Vibes", emoji: "🔥" },

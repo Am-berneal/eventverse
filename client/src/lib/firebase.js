@@ -12,7 +12,10 @@ const config = {
 };
 
 // The UI still runs without keys (demo mode), so you can design first and wire Firebase later.
-export const isFirebaseConfigured = Boolean(config.apiKey && config.projectId);
+// Blank or placeholder values (e.g. "your-api-key" copied from .env.example) keep demo mode on,
+// so login always works even before real Firebase keys are added.
+const real = (v) => Boolean(v) && !/^(your|xxx|changeme|<)/i.test(String(v).trim());
+export const isFirebaseConfigured = real(config.apiKey) && real(config.projectId) && real(config.appId);
 
 const app = isFirebaseConfigured ? initializeApp(config) : null;
 

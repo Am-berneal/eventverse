@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Users } from "lucide-react";
 import Badge from "./Badge";
 
@@ -13,7 +14,9 @@ export default function ClubCard({ club }) {
         </div>
         <Badge tone={club.tone}>{club.badge}</Badge>
       </div>
-      <h3 className="mt-4 font-display text-lg font-semibold">{club.name}</h3>
+      <Link to="/clubs/sound-lab" className="mt-4 font-display text-lg font-semibold hover:text-neon">
+        {club.name}
+      </Link>
       <p className="mt-1.5 text-sm leading-relaxed text-muted">{club.bio}</p>
       <p className="mt-3 flex items-center gap-1.5 text-xs text-muted">
         <Users size={12} /> {club.members} members •{" "}

@@ -4,11 +4,11 @@ import Logo from "./Logo";
 const cols = [
   {
     title: "Campus & Clubs",
-    links: ["Club Partnerships", "Student Org Portal", "Campus Ambassadors", "Greek Life & Co-ops"],
+    links: [["Club Partnerships", "/clubs"], ["Student Org Portal", "/dashboard"], ["Host an Event", "/create"], ["Help Center", "/help"]],
   },
   {
     title: "Quick Links",
-    links: ["Discover Tonight", "iOS & Android App", "Student Pass ID", "Safety Guidelines"],
+    links: [["Discover Tonight", "/explore"], ["My Passes", "/tickets"], ["Campus Wrapped", "/wrapped"], ["Safety Guidelines", "/safety"]],
   },
 ];
 
@@ -30,9 +30,9 @@ export default function Footer() {
           <div key={c.title}>
             <h4 className="font-display text-sm font-semibold tracking-wider uppercase">{c.title}</h4>
             <ul className="mt-4 space-y-2.5">
-              {c.links.map((l) => (
+              {c.links.map(([l, to]) => (
                 <li key={l}>
-                  <Link to="#" className="text-sm text-muted transition hover:text-white">
+                  <Link to={to} className="text-sm text-muted transition hover:text-white">
                     {l}
                   </Link>
                 </li>
@@ -45,9 +45,9 @@ export default function Footer() {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-5 text-xs text-muted">
           <span>© {new Date().getFullYear()} EventVerse. Made with 💜 by students.</span>
           <div className="flex gap-5">
-            <Link to="#" className="hover:text-white">Privacy</Link>
-            <Link to="#" className="hover:text-white">Terms</Link>
-            <Link to="#" className="hover:text-white">Conduct</Link>
+            <Link to="/privacy" className="hover:text-white">Privacy</Link>
+            <Link to="/terms" className="hover:text-white">Terms</Link>
+            <Link to="/conduct" className="hover:text-white">Conduct</Link>
           </div>
           <span className="flex items-center gap-1.5 font-semibold tracking-wider uppercase">
             <span className="h-2 w-2 rounded-full bg-neon" /> Live on 48 campuses
