@@ -9,7 +9,7 @@ const items = [
   { to: "/profile", label: "Profile", Icon: CircleUser },
 ];
 
-// Floating tab bar shown on phones only (like the Stitch mobile screens)
+// Floating tab bar shown on phones only
 export default function BottomNav() {
   return (
     <nav className="fixed inset-x-3 bottom-safe z-50 rounded-3xl border border-line bg-surface/90 backdrop-blur-xl md:hidden">

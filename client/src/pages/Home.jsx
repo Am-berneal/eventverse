@@ -55,7 +55,7 @@ export default function Home() {
 
   return (
     <>
-      {/* Phones get the app-style feed from the Stitch mobile screen */}
+      {/* Phones get the app-style feed */}
       <div className="md:hidden">
         <MobileHome />
       </div>

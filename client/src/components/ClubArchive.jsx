@@ -9,7 +9,7 @@ import { useTheme } from "../context/ThemeContext";
 
 const img = (seed, w = 600, h = 450) => `https://picsum.photos/seed/${seed}/${w}/${h}`;
 
-// Past events (from the Stitch "Campus Vault Memories" design)
+// Past events shown in the club archive
 const vault = [
   {
     id: "solar-rave-25", term: "Fall '26", date: "Oct 24", venue: "Frost Amphitheater", title: "Solar Rave '25", subtitle: "Resonance",

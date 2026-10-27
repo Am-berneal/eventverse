@@ -1,4 +1,4 @@
-// Demo data matching the Stitch screens.
+// Demo data used until Firestore is connected.
 // Later this comes from Firestore (`events` and `clubs` collections).
 
 const img = (seed) => `https://picsum.photos/seed/${seed}/800/500`;

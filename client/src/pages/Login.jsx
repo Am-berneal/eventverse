@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import Redirect from "../components/Redirect";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Check, Clock, ExternalLink, Info, ArrowLeft, BadgeCheck, Eye, EyeOff, FlaskConical, GraduationCap, Landmark, LifeBuoy,
+  Check, Clock, ExternalLink, Info, ArrowLeft, BadgeCheck, Eye, EyeOff, GraduationCap, Landmark, LifeBuoy,
   Lock, Mail, MailCheck, QrCode, ShieldCheck, ShieldUser, User, Zap,
 } from "lucide-react";
 import toast from "react-hot-toast";
@@ -36,7 +36,7 @@ const strength = (pw) =>
 const strengthLabel = ["Too short", "Weak", "Okay", "Strong", "Unbreakable 💪"];
 
 export default function Login() {
-  const { user, loading, login, signup, loginWithGoogle, resetPassword, demoMode } = useAuth();
+  const { user, loading, login, signup, loginWithGoogle, resetPassword } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const from = location.state?.from?.pathname;
@@ -159,12 +159,6 @@ export default function Login() {
         transition={{ duration: 0.5 }}
         className="relative mx-auto w-full max-w-md rounded-3xl glass p-5 shadow-2xl shadow-black/40 sm:p-8"
       >
-        {demoMode && (
-          <p className="mb-5 flex items-start gap-2 rounded-xl border border-neon/30 bg-neon/10 p-3 text-xs text-white/90">
-            <FlaskConical size={15} className="mt-0.5 shrink-0 text-neon" />
-            <span><b className="text-neon">Demo mode:</b> any email + a 6+ character password works. Add Firebase keys in <code>client/.env</code> for real accounts.</span>
-          </p>
-        )}
 
         {resetSent ? (
           <div className="text-center">
