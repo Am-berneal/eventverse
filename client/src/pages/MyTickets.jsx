@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Clock, History, MapPin, QrCode, Radar, Ticket, Wallet, Zap, ArrowRight, Check } from "lucide-react";
 import Img from "../components/Img";
-import { me, tickets } from "../data/appData";
+import { me, tickets, getEvent } from "../data/appData";
+import { useAppStore } from "../context/AppStore";
 import { useAuth } from "../context/AuthContext";
 
 const labelTone = {
@@ -70,7 +71,17 @@ function Stub({ t }) {
 export default function MyTickets() {
   const { user } = useAuth();
   const [tab, setTab] = useState("upcoming");
-  const upcoming = tickets.filter((t) => t.status === "upcoming");
+  const { myTickets } = useAppStore();
+  // Passes you claimed (newest first), then the demo passes — one per event
+  const claimed = myTickets.map((t) => {
+    const e = getEvent(t.eventId);
+    return {
+      id: t.id, eventId: t.eventId, title: e.title, label: "Confirmed Pass", tone: "brand",
+      tag: e.genre || e.category, when: e.dateLabel, where: e.venue, lane: "General Admission",
+      seat: `Pass • #${t.id.slice(3, 8)}`, image: e.image, status: "upcoming",
+    };
+  });
+  const upcoming = [...claimed, ...tickets.filter((t) => t.status === "upcoming" && !myTickets.some((m) => m.eventId === t.eventId))];
   const past = tickets.filter((t) => t.status === "past");
   const shown = tab === "upcoming" ? upcoming : past;
 

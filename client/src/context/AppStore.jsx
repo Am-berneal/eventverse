@@ -34,6 +34,10 @@ export function AppStoreProvider({ children }) {
   const [clubMessages, setClubMessages] = usePersistent("ev-club-messages", {});
   // Clubs the user asked to be notified about
   const [notifyClubs, setNotifyClubs] = usePersistent("ev-notify-clubs", []);
+  // Passes claimed on this device (demo mode), newest first: [{ id, eventId, createdAt }]
+  const [myTickets, setMyTickets] = usePersistent("ev-my-tickets", []);
+  // Events published from Create Event, shown on the club dashboard
+  const [myEvents, setMyEvents] = usePersistent("ev-my-events", []);
 
   const campus = campuses.find((c) => c.id === campusId) || campuses[0];
 
@@ -78,11 +82,18 @@ export function AppStoreProvider({ children }) {
       notifyClubs,
       toggleNotifyClub: (clubId) => setNotifyClubs((l) => (l.includes(clubId) ? l.filter((x) => x !== clubId) : [...l, clubId])),
 
+      myEvents,
+      addEvent: (e) => setMyEvents((list) => [e, ...list]),
+
+      myTickets,
+      ticketFor: (eventId) => myTickets.find((t) => t.eventId === eventId),
+      addTicket: (t) => setMyTickets((list) => [{ createdAt: Date.now(), ...t }, ...list.filter((x) => x.eventId !== t.eventId)]),
+
       follows,
       isFollowing: (id) => follows.includes(id),
       toggleFollow: (id) => setFollows((f) => (f.includes(id) ? f.filter((x) => x !== id) : [...f, id])),
     };
-  }, [campus, setCampusId, notifications, muted, settings, connected, follows, saved, clubMessages, notifyClubs, setNotifications, setMuted, setSettings, setConnected, setFollows, setSaved, setClubMessages, setNotifyClubs]);
+  }, [campus, setCampusId, notifications, muted, settings, connected, follows, saved, clubMessages, notifyClubs, myTickets, setMyTickets, myEvents, setMyEvents, setNotifications, setMuted, setSettings, setConnected, setFollows, setSaved, setClubMessages, setNotifyClubs]);
 
   return (
     <AppStore.Provider value={value}>

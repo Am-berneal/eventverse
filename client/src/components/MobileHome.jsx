@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, Bookmark, Compass, Flame, Heart, MapPin, Mic, Search, SlidersHorizontal, Wallet } from "lucide-react";
-import toast from "react-hot-toast";
 import Img from "./Img";
 import { useAuth } from "../context/AuthContext";
 import { exploreEvents } from "../data/appData";
@@ -72,12 +71,6 @@ export default function MobileHome() {
   const [chip, setChip] = useState("all");
   const { isSaved, toggleSave } = useAppStore();
 
-  const toggle = (setter) => (id) =>
-    setter((s) => {
-      const n = new Set(s);
-      n.has(id) ? n.delete(id) : n.add(id);
-      return n;
-    });
 
   const list = exploreEvents.filter((e) => chip === "all" || e.category === chip);
   const trending = list.filter((e) => ["solar-rave", "midnight-hack", "blade-runner"].includes(e.id));

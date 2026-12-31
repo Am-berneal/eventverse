@@ -154,12 +154,33 @@ export const genres = [
 ];
 
 // Works for both Explore events and the Home page events
+// Club-dashboard events (and ones you published on this device) also get a full event page
+function fromDashboard(id) {
+  let mine = [];
+  try { mine = JSON.parse(localStorage.getItem("ev-my-events")) || []; } catch { /* storage unavailable */ }
+  const e = [...mine, ...dashboard.events].find((x) => x.id === id);
+  if (!e) return null;
+  return withDefaults({
+    id: e.id,
+    title: e.title,
+    genre: (e.category || "event").toUpperCase(),
+    category: e.category,
+    dateLabel: e.when,
+    venue: e.venue,
+    price: 0,
+    image: e.image,
+    capacity: e.capacity,
+    claimed: e.rsvps,
+    clubId: "sound-lab",
+  });
+}
+
 export function getEvent(id) {
   const full = exploreEvents.find((e) => e.id === id);
   if (full) return withDefaults(full);
 
   const h = homeEvents.find((e) => e.id === id);
-  if (!h) return null;
+  if (!h) return fromDashboard(id);
   return withDefaults({
     id: h.id,
     title: h.title,

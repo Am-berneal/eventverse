@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { BellRing, BellOff, ChevronLeft, ChevronRight, Disc3, Download, Flame, History, Images, MapPin, Share, SlidersHorizontal, Star, Users, X } from "lucide-react";
+import { BellRing, BellOff, ChevronLeft, ChevronRight, Disc3, Download, Flame, History, Images, MapPin, Share, SlidersHorizontal, Star, Users } from "lucide-react";
 import toast from "react-hot-toast";
 import Sheet from "./Sheet";
 import Img from "./Img";

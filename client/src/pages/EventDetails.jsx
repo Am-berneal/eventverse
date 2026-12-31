@@ -9,7 +9,7 @@ import toast from "react-hot-toast";
 import Img from "../components/Img";
 import Progress from "../components/Progress";
 import ComingSoon from "./ComingSoon";
-import { getClub, getEvent } from "../data/appData";
+import { getClub, getEvent, tickets } from "../data/appData";
 import { useAuth } from "../context/AuthContext";
 import { isFirebaseConfigured } from "../lib/firebase";
 import { api } from "../lib/api";
@@ -25,7 +25,7 @@ export default function EventDetails() {
   const event = getEvent(id);
   const navigate = useNavigate();
   const { user } = useAuth();
-  const { isSaved, toggleSave } = useAppStore();
+  const { isSaved, toggleSave, ticketFor, addTicket } = useAppStore();
   const [following, setFollowing] = useState(false);
   const [busy, setBusy] = useState(false);
 
@@ -34,21 +34,32 @@ export default function EventDetails() {
   const club = getClub(event.clubId);
   const left = event.capacity - event.claimed;
   const pct = Math.round((event.claimed / event.capacity) * 100);
+  const myPass = ticketFor(event.id) || tickets.find((t) => t.eventId === event.id && t.status === "upcoming");
 
   const rsvp = async () => {
     if (!user) {
       toast("Log in to claim your pass 🎟️");
       return navigate("/login", { state: { from: { pathname: `/events/${event.id}` } } });
     }
-    // Demo mode → fake ticket so you can see the flow without Firebase
+    // Already going → open the existing pass instead of creating a second one
+    if (myPass) return navigate(`/tickets/${myPass.id}`);
+    // Demo mode → ticket saved on this device so you can see the flow without Firebase
     if (!isFirebaseConfigured) {
-      return navigate(`/tickets/EV-${Date.now().toString().slice(-5)}-DEMO`, { state: { eventId: event.id } });
+      const id = `EV-${Date.now().toString().slice(-5)}-DEMO`;
+      addTicket({ id, eventId: event.id });
+      return navigate(`/tickets/${id}`, { state: { eventId: event.id } });
     }
     setBusy(true);
     try {
       const { ticket } = await api(`/events/${event.id}/rsvp`, { method: "POST" });
+      addTicket({ id: ticket.id, eventId: event.id });
       navigate(`/tickets/${ticket.id}`, { state: { eventId: event.id } });
     } catch (err) {
+      // The server says we already have one → go to it
+      if (err.ticketId) {
+        addTicket({ id: err.ticketId, eventId: event.id });
+        return navigate(`/tickets/${err.ticketId}`);
+      }
       toast.error(err.message);
     } finally {
       setBusy(false);
@@ -210,7 +221,7 @@ export default function EventDetails() {
               <p className="font-display text-2xl font-bold text-neon">{event.price ? `$${event.price}` : "FREE"}</p>
             </div>
             <motion.button whileTap={{ scale: 0.97 }} onClick={rsvp} disabled={busy} className="flex items-center gap-2 rounded-full bg-brand px-8 py-4 font-semibold glow-brand disabled:opacity-60">
-              <Ticket size={18} /> {busy ? "Claiming…" : "RSVP Now"}
+              <Ticket size={18} /> {busy ? "Claiming…" : myPass ? "View my pass" : "RSVP Now"}
             </motion.button>
           </div>
         </div>
@@ -223,7 +234,7 @@ export default function EventDetails() {
           <p className="flex items-center gap-1 text-xs text-hot"><Flame size={12} /> {left} Left</p>
         </div>
         <motion.button whileTap={{ scale: 0.97 }} onClick={rsvp} disabled={busy} className="flex items-center gap-2 rounded-full bg-brand px-7 py-3.5 font-semibold glow-brand disabled:opacity-60">
-          <Ticket size={18} /> {busy ? "Claiming…" : "RSVP Now"}
+          <Ticket size={18} /> {busy ? "Claiming…" : myPass ? "View my pass" : "RSVP Now"}
         </motion.button>
       </div>
     </div>

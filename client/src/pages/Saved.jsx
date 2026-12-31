@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, ChevronDown, CloudCheck, Compass, Flame, MapPin, Sparkles, Tag, Users, Zap } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, ChevronDown, CloudCheck, Compass, MapPin, Sparkles } from "lucide-react";
 import Img from "../components/Img";
 import { getEvent, getClub } from "../data/appData";
 import { useAppStore } from "../context/AppStore";

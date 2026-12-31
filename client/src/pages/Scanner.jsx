@@ -10,6 +10,8 @@ import toast from "react-hot-toast";
 import Progress from "../components/Progress";
 import { isFirebaseConfigured } from "../lib/firebase";
 import { api } from "../lib/api";
+import { useAppStore } from "../context/AppStore";
+import { useAuth } from "../context/AuthContext";
 
 const EVENT_ID = "solar-rave";
 const CAPACITY = 100;
@@ -30,6 +32,8 @@ function beep(ok) {
 export default function Scanner() {
   const navigate = useNavigate();
   const scannerRef = useRef(null);
+  const { myTickets } = useAppStore();
+  const { displayName } = useAuth();
   const seen = useRef(new Map()); // ticketId → time scanned (demo duplicate check)
   const busy = useRef(false);
 
@@ -64,11 +68,15 @@ export default function Scanner() {
       } catch (err) {
         res = { ok: false, ticketId, message: err.message, time };
       }
+    } else if (!/^EV-[A-Z0-9-]{4,}$/i.test(ticketId)) {
+      res = { ok: false, ticketId: ticketId || "—", message: "Invalid ticket — not an EventVerse pass", time };
     } else if (seen.current.has(ticketId)) {
       res = { ok: false, ticketId, message: `Already scanned at ${seen.current.get(ticketId)}`, time };
     } else {
       seen.current.set(ticketId, time);
-      res = { ok: true, name: DEMO_NAMES[seen.current.size % DEMO_NAMES.length], ticketId, time };
+      // A pass claimed on this device shows its owner's name
+      const mine = myTickets.some((t) => t.id === ticketId);
+      res = { ok: true, name: mine ? displayName || "You" : DEMO_NAMES[seen.current.size % DEMO_NAMES.length], ticketId, time };
     }
 
     if (res.ok) setAdmitted((a) => a + 1);

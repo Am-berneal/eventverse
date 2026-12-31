@@ -12,6 +12,7 @@ import { api } from "../lib/api";
 import { aiWrite } from "../lib/ai";
 import AIBadge from "../components/AIBadge";
 import { useAuth } from "../context/AuthContext";
+import { useAppStore } from "../context/AppStore";
 import { dashboard } from "../data/appData";
 
 const categories = [
@@ -161,6 +162,8 @@ export default function CreateEvent() {
     toast("Draft discarded");
   };
 
+  const { addEvent } = useAppStore();
+
   const publish = async (e) => {
     e.preventDefault();
     if (ready < 3) return toast.error("Finish the readiness checklist first");
@@ -170,7 +173,14 @@ export default function CreateEvent() {
         title: f.title, category: f.category, description: f.description, venue: f.venue,
         startsAt: `${f.date}T${f.time || "19:00"}`, capacity: Number(f.capacity), price: f.paid ? Number(f.price) : 0,
       };
-      if (isFirebaseConfigured) await api("/events", { method: "POST", body });
+      const res = isFirebaseConfigured ? await api("/events", { method: "POST", body }) : null;
+      // Show it on the dashboard right away
+      const starts = new Date(body.startsAt);
+      addEvent({
+        id: res?.id || `my-${Date.now()}`, title: f.title, when: niceDate, venue: f.venue,
+        rsvps: 0, capacity: body.capacity, chips: ["New"], image: poster, status: "active",
+        category: f.category, days: Math.max(0, Math.round((starts - Date.now()) / 86400000)),
+      });
       try { localStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ }
       toast.success("Event published 🚀");
       navigate("/dashboard");

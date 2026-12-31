@@ -116,7 +116,6 @@ export default function Wrapped() {
   const { displayName, profile, user } = useAuth();
   const { colors } = useTheme();
   const name = displayName || me.name;
-  const first = name.split(" ")[0];
   const handle = `@${name.toLowerCase().replace(/[^a-z]+/g, ".").replace(/^\.|\.$/g, "")}`;
   const avatar = profile?.photoURL || user?.photoURL || me.avatar;
   const profileUrl = `${window.location.origin}/u/${handle.slice(1)}`;

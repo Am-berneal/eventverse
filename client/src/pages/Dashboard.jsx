@@ -5,18 +5,21 @@ import {
   AudioLines, BadgeCheck, CalendarDays, ChevronDown, Clock, DoorOpen, Ellipsis, Eye, MapPin,
   Pencil, Plus, Radio, ScanLine, SlidersHorizontal, Ticket, TrendingUp, UserPlus, Users, Zap,
 } from "lucide-react";
-import toast from "react-hot-toast";
 import Img from "../components/Img";
 import Progress from "../components/Progress";
 import AreaChart from "../components/AreaChart";
 import DashboardFilter, { DEFAULT_FILTER, activeCount, applyFilter } from "../components/DashboardFilter";
 import FeedbackInsights from "../components/FeedbackInsights";
-import { dashboard as d, getEvent } from "../data/appData";
+import { dashboard } from "../data/appData";
+import { useAppStore } from "../context/AppStore";
 
 const statIcons = { calendar: CalendarDays, ticket: Ticket, scan: ScanLine, radio: Radio };
 const ranges = { "30D": 30, "90D": 30, ALL: 30 }; // swap in real series per range later
 
 export default function Dashboard() {
+  const { myEvents } = useAppStore();
+  // Events you published come first
+  const d = { ...dashboard, events: [...myEvents, ...dashboard.events] };
   const [range, setRange] = useState("30D");
   const [tab, setTab] = useState("active");
   const [filterOpen, setFilterOpen] = useState(false);
@@ -153,7 +156,7 @@ export default function Dashboard() {
                 ))}
                 <span className="ml-auto flex gap-2">
                   <Link to="/create" className="flex items-center gap-1 rounded-full bg-surface-2 px-3 py-1.5 text-xs font-semibold"><Pencil size={12} /> Edit</Link>
-                  <Link to={e.live ? `/dashboard/live/${e.id}` : `/events/${getEvent(e.id) ? e.id : "solar-rave"}`} className={`flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold ${e.live ? "bg-brand" : "bg-surface-2"}`}>
+                  <Link to={e.live ? `/dashboard/live/${e.id}` : `/events/${e.id}`} className={`flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold ${e.live ? "bg-brand" : "bg-surface-2"}`}>
                     <Eye size={12} /> {e.live ? "Live View" : "View"}
                   </Link>
                 </span>

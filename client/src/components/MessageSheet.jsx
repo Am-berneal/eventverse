@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { BadgeCheck, ChevronRight, GraduationCap, Mic, Paperclip, Send, ShieldCheck, Sparkles, X, Zap, AudioLines } from "lucide-react";
+import { BadgeCheck, ChevronRight, GraduationCap, Mic, Paperclip, ShieldCheck, Sparkles, X, Zap, AudioLines } from "lucide-react";
 import toast from "react-hot-toast";
 import Sheet from "./Sheet";
 import Img from "./Img";

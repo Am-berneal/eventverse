@@ -1,8 +1,7 @@
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { motion } from "framer-motion";
 import {
-  ArrowLeft, AudioLines, BadgeCheck, CalendarClock, Check, ChevronRight, CircleCheck, Clock, Code2, Copy, GraduationCap,
-  MapPin, Paintbrush, QrCode, Rocket, ScanLine, Share2, ShieldCheck, Sparkles, Ticket, Trophy, UserPlus, Users, BarChart3, Music,
+  ArrowLeft, AudioLines, BadgeCheck, Check, ChevronRight, CircleCheck, Clock, Code2, Copy, GraduationCap,
+  MapPin, Paintbrush, QrCode, Rocket, ScanLine, Share2, ShieldCheck, Ticket, Trophy, UserPlus, Users, BarChart3, Music,
 } from "lucide-react";
 import toast from "react-hot-toast";
 import Img from "../components/Img";

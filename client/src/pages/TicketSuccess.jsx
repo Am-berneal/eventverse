@@ -7,6 +7,7 @@ import toast from "react-hot-toast";
 import Img from "../components/Img";
 import { getClub, getEvent, me, tickets } from "../data/appData";
 import { useAuth } from "../context/AuthContext";
+import { useAppStore } from "../context/AppStore";
 import { googleCalUrl } from "./EventDetails";
 import { useTheme } from "../context/ThemeContext";
 
@@ -36,7 +37,8 @@ export default function TicketSuccess() {
   const [bright, setBright] = useState(false);
   const { colors } = useTheme();
 
-  const saved = tickets.find((t) => t.id === ticketId);
+  const { myTickets } = useAppStore();
+  const saved = tickets.find((t) => t.id === ticketId) || myTickets.find((t) => t.id === ticketId);
   const event = getEvent(state?.eventId || saved?.eventId || "solar-rave");
   const club = getClub(event.clubId);
   const attendee = user?.displayName || me.name;

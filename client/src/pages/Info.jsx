@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Bot, ChevronDown, ListTree, PhoneCall, ShieldAlert, Sparkles } from "lucide-react";
 import ComingSoon from "./ComingSoon";

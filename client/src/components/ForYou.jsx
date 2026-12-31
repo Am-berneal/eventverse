@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Bookmark, Clock, RefreshCw, Sparkles, Target } from "lucide-react";
-import toast from "react-hot-toast";
 import Img from "./Img";
 import AIBadge from "./AIBadge";
 import { aiRecommend } from "../lib/ai";

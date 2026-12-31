@@ -5,7 +5,7 @@ import { Settings as SettingsIcon } from "lucide-react";
 import { motion } from "framer-motion";
 import {
   BadgeCheck, Bell, ChevronRight, Cpu, Flame, GraduationCap, Landmark, Lock, LogOut,
-  Moon, Palette, Pencil, Plus, Settings, Share, ShieldCheck, Shapes, Star, Ticket, Trophy, UserPen, Zap, Tag,
+  Moon, Palette, Pencil, Plus, Share, ShieldCheck, Shapes, Star, Ticket, Trophy, UserPen, Zap, Tag,
 } from "lucide-react";
 import toast from "react-hot-toast";
 import Avatar from "../components/Avatar";
