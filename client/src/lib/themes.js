@@ -39,6 +39,15 @@ export const themes = [
     swatch: ["#0d130e", "#7fb069", "#ffb38a", "#ff7a7a"],
   },
   {
+    id: "thapar",
+    tag: "Campus edition",
+    tagStyle: "neon",
+    name: "Thapar Maroon",
+    emoji: "🏛️",
+    vibe: "TIET maroon & heritage gold. Patiala pride, after dark.",
+    swatch: ["#12070a", "#a3203a", "#f5c04a", "#ff6b4a"],
+  },
+  {
     id: "brutalist",
     nameClass: "font-mono uppercase tracking-tight",
     tag: "Raw // Archive",

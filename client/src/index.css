@@ -62,6 +62,19 @@
   --font-display: "Fraunces", ui-serif, Georgia, serif;
 }
 
+/* 🏛️ Thapar Edition — TIET maroon & heritage gold */
+[data-theme="thapar"] {
+  --color-ink: #12070a;
+  --color-surface: #1d0d12;
+  --color-surface-2: #2a131a;
+  --color-line: #43222b;
+  --color-brand: #a3203a;
+  --color-brand-soft: #f19aab;
+  --color-neon: #f5c04a;
+  --color-hot: #ff6b4a;
+  --color-muted: #c2a9ae;
+}
+
 /* 🧱 Brutalist — square corners, mono type, hard shadows */
 [data-theme="brutalist"] {
   --color-ink: #000000;
