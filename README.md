@@ -51,30 +51,31 @@ Google Gemini helps students find their vibe and helps clubs write, promote and 
 
 On most campuses, events live everywhere and nowhere at once:
 
-| 😩 Today | ✅ With EventVerse |
-|---|---|
-| Events scattered across WhatsApp groups, Instagram stories and posters | **One feed** of every campus event, personalized for you |
-| Google Forms for registration, spreadsheets for attendance | **One-tap RSVP** with an instant, unique QR pass |
-| Long queues and manual name-checking at the gate | **Camera QR scanner** that checks people in in seconds |
-| Fake screenshots and shared tickets | **Single-use tickets**: a pass that's already been scanned is rejected |
-| Clubs guessing what promo to post and what went wrong | **AI copywriter** for promos and **AI insights** from feedback |
+| # | Problem area | 😩 Today | ✅ With EventVerse | 💥 Impact |
+|:---:|---|---|---|---|
+| 1 | **Discovery** | Events scattered across WhatsApp groups, Instagram stories and posters | **One feed** of every campus event, personalized for you | Students stop missing events they'd love |
+| 2 | **Registration** | Google Forms for sign-up, spreadsheets for attendance | **One-tap RSVP** with an instant, unique QR pass | Seconds instead of minutes, no forms |
+| 3 | **Entry** | Long queues and manual name-checking at the gate | **Camera QR scanner** that checks people in instantly | Shorter queues, faster events |
+| 4 | **Fraud** | Fake screenshots and shared tickets | **Single-use tickets**: a scanned pass is rejected the second time | Only real attendees get in |
+| 5 | **Promotion** | Clubs write every caption by hand | **AI Event Writer** for the description and social captions | Promo ready in one click |
+| 6 | **Learning** | Feedback forms nobody reads | **AI Feedback Insights** with sentiment and action items | Every event improves the next one |
 
 ---
 
 ## ✨ Highlights at a Glance
 
-| | Feature | What it means |
-|:---:|---|---|
-| 🎟️ | **One-tap RSVP** | Claim a spot instantly and get a QR pass tied to your student ID |
-| 📷 | **QR door scanner** | Organizers scan with a phone camera: ✅ valid, ⚠️ already used, ❌ invalid |
-| 🔒 | **No overbooking** | Server-side database transactions guarantee capacity limits and one ticket per student |
-| 🔎 | **AI Vibe Search** | Type *"free tech stuff this weekend"* and the AI turns it into filters |
-| ✍️ | **AI Event Writer** | Description + Instagram, WhatsApp and LinkedIn captions in one click |
-| 📊 | **Club dashboard** | RSVP growth, turnout rate, CSV export and Live Event Ops |
-| 🎁 | **Campus Wrapped** | A Spotify-Wrapped-style semester recap you can share |
-| 🎨 | **6 themes** | Including a **Thapar Maroon** campus edition |
-| 📱 | **Installable PWA** | Works like an app on your phone's home screen |
-| 🧪 | **Zero-setup demo mode** | Runs without any API keys, so anyone can try it in 2 minutes |
+| | Feature | What it means | 👥 For | 📍 Where to find it |
+|:---:|---|---|---|---|
+| 🎟️ | **One-tap RSVP** | Claim a spot instantly and get a QR pass tied to your student ID | Students | Any event page → **RSVP** |
+| 📷 | **QR door scanner** | Scan passes with a phone camera: ✅ valid, ⚠️ already used, ❌ invalid | Club admins | Dashboard → **Scan** |
+| 🔒 | **No overbooking** | Server-side transactions guarantee capacity and one ticket per student | Everyone | Behind the scenes (API) |
+| 🔎 | **AI Vibe Search** | Type *"free tech stuff this weekend"* and the AI builds the filters | Students | Explore → **Ask AI** |
+| ✍️ | **AI Event Writer** | Description + Instagram, WhatsApp and LinkedIn captions in one click | Club admins | Create Event → **Write with AI** |
+| 📊 | **Club dashboard** | RSVP growth, turnout rate, CSV export and Live Event Ops | Club admins | Top bar → **Dashboard** |
+| 🎁 | **Campus Wrapped** | A Spotify-Wrapped-style semester recap you can share | Students | Profile → **Campus Wrapped** |
+| 🎨 | **6 themes** | Re-skin the whole app, including a **Thapar Maroon** campus edition | Everyone | 🎨 icon or Settings |
+| 📱 | **Installable PWA** | Works like an app from your phone's home screen | Everyone | Browser → **Add to Home Screen** |
+| 🧪 | **Zero-setup demo mode** | Runs without any API keys, so anyone can try it in 2 minutes | Developers & recruiters | Just run `npm run dev` |
 
 ---
 
@@ -169,11 +170,11 @@ On most campuses, events live everywhere and nowhere at once:
 
 ### 4. 🚪 On event day
 
-| Tool | What it does |
-|---|---|
-| 📷 **Door Scanner** | Uses the phone camera to scan QR passes; shows ✅ *Valid*, ⚠️ *Already used* or ❌ *Invalid*. A **Simulate scan** button allows testing without a camera. |
-| 📡 **Live Event Ops** | Live timer, checked-in counter, capacity progress, gate load balancing and one-tap broadcasts to attendees. |
-| 🧠 **AI Feedback Insights** | After the event, Gemini reads attendee reviews and returns overall sentiment, recurring themes and *"do better next time"* action items. |
+| Tool | What it does | ⏰ When | 💡 Why it helps |
+|---|---|---|---|
+| 📷 **Door Scanner** | Scans QR passes with the phone camera and shows ✅ *Valid*, ⚠️ *Already used* or ❌ *Invalid*. A **Simulate scan** button allows testing without a camera. | At the gate, as people arrive | No printed lists, no fake tickets |
+| 📡 **Live Event Ops** | Live timer, checked-in counter, capacity progress, gate load balancing and one-tap broadcasts to attendees | During the event | Organizers see the crowd in real time and can redirect people |
+| 🧠 **AI Feedback Insights** | Gemini reads attendee reviews and returns overall sentiment, recurring themes and *"do better next time"* action items | After the event | Turns dozens of reviews into a 30-second summary |
 
 ---
 
@@ -181,13 +182,13 @@ On most campuses, events live everywhere and nowhere at once:
 
 All AI features run on **Google Gemini** through the server, so the API key never reaches the browser.
 
-| Feature | Input | Output | Where |
-|---|---|---|---|
-| 🔎 **Vibe Search** | A sentence like *"free tech stuff this weekend"* | Structured filters + matching events | Explore → **Ask AI** |
-| 🎯 **Picked For You** | Your interests and RSVP history | Ranked events, each with a reason | Home |
-| ✍️ **AI Event Writer** | Title + vibe keywords + tone | Description + Instagram / WhatsApp / LinkedIn captions | Create Event |
-| 🧠 **Feedback Insights** | Attendee reviews | Sentiment, themes, action items | Club Dashboard |
-| 🎁 **Campus Wrapped** | Your semester's activity | A persona, headline and shareable card | Profile → Wrapped |
+| Feature | 📥 Input | 📤 Output | 💬 Example | 📍 Where | 🛣️ API |
+|---|---|---|---|---|---|
+| 🔎 **Vibe Search** | A sentence | Filters + matching events | *"free tech stuff this weekend"* → Tech · This Weekend · Free | Explore → **Ask AI** | `/api/ai/search` |
+| 🎯 **Picked For You** | Interests + RSVP history | Ranked events, each with a reason | *"Because you're into EDM & Raves"* | Home | `/api/ai/recommend` |
+| ✍️ **AI Event Writer** | Title, vibe keywords, tone | Description + Instagram / WhatsApp / LinkedIn captions | *"neon, heavy bass, free merch"* → full promo | Create Event | `/api/ai/write` |
+| 🧠 **Feedback Insights** | Attendee reviews | Sentiment, themes, action items | 12 reviews → *"Mostly positive; fix the entry queue"* | Club Dashboard | `/api/ai/feedback` |
+| 🎁 **Campus Wrapped** | Your semester's activity | Persona, headline, shareable card | 24 events, mostly EDM → *"Bass Prophet"* | Profile → Wrapped | `/api/ai/wrapped` |
 
 > 💡 **Offline fallback:** if the server or the Gemini key isn't available, every feature falls back to a
 > built-in offline model, so the app never breaks. Each result is labelled **Gemini** or **Offline AI**.
@@ -272,13 +273,14 @@ flowchart LR
 
 **Key design decisions**
 
-| Decision | Why |
-|---|---|
-| 🎯 **Server-authoritative ticketing** | RSVPs and check-ins run in Firestore transactions on the server, so capacity and one-ticket-per-student hold even when hundreds of people RSVP at once. |
-| 🛡️ **Defense in depth** | The API checks Firebase ID tokens and the `clubAdmin` role, and `firestore.rules` enforces the same rules again at the database level. |
-| 🔑 **Secrets stay on the server** | The Gemini key and Firebase service account never reach the browser. |
-| 🧯 **Graceful degradation** | Firebase, Gemini and the camera each have a working fallback, so the app is always demo-able. |
-| 📱 **Mobile-first** | Designed for phones first: bottom tab bar, swipe-to-close sheets, notch-safe layouts. |
+| Decision | 🛠️ How it's done | 💡 Why it matters |
+|---|---|---|
+| 🎯 **Server-authoritative ticketing** | RSVPs and check-ins run inside Firestore transactions on the Express server | Capacity and one-ticket-per-student hold even when hundreds of people RSVP at once |
+| 🛡️ **Defense in depth** | The API checks Firebase ID tokens and the `clubAdmin` role; `firestore.rules` checks again at the database | Even if one layer is bypassed, the other still blocks the request |
+| 🔑 **Secrets stay on the server** | Gemini and Firebase Admin keys live only in `server/.env` | Nobody can steal keys from the browser's developer tools |
+| 🧯 **Graceful degradation** | Firebase, Gemini and the camera each have a working fallback | The app never breaks and is always demo-able |
+| 📱 **Mobile-first** | Bottom tab bar, swipe-to-close sheets, notch-safe layouts | Most students open event links on their phones |
+| 🎨 **Theme tokens** | Every color is a CSS variable switched by one `data-theme` attribute | Instant theme changes and easy new themes |
 
 ---
 
@@ -286,12 +288,12 @@ flowchart LR
 
 Cloud Firestore collections:
 
-| Collection | Key fields | Who can read | Who can write |
-|---|---|---|---|
-| 👤 `users/{uid}` | `name`, `email`, `role` (`student` / `clubAdmin`), `interests`, `photoURL`, `createdAt` | Signed-in users | The user themselves (can't change their own role) |
-| 🎉 `events/{eventId}` | `title`, `category`, `description`, `startsAt`, `venue`, `capacity`, `price`, `posterUrl`, `rsvpCount`, `checkedInCount`, `clubAdminId` | Everyone | Club admins |
-| 🎟️ `tickets/{ticketId}` | `eventId`, `eventTitle`, `userId`, `userName`, `status` (`valid` → `used`), `createdAt`, `checkedInAt` | The ticket's owner | Server only (Admin SDK) |
-| 🏛️ `clubs/{clubId}` | Club profile details | Everyone | Club admins |
+| Collection | 📌 Purpose | 🔑 Key fields | 👀 Who can read | ✏️ Who can write | ➕ Created when |
+|---|---|---|---|---|---|
+| 👤 `users/{uid}` | A student's or admin's profile | `name`, `email`, `role` (`student` / `clubAdmin`), `interests`, `photoURL`, `createdAt` | Signed-in users | The user themselves (can't change their own role) | First sign-in |
+| 🎉 `events/{eventId}` | Everything about one event | `title`, `category`, `description`, `startsAt`, `venue`, `capacity`, `price`, `posterUrl`, `rsvpCount`, `checkedInCount`, `clubAdminId` | Everyone | Club admins | An admin publishes an event |
+| 🎟️ `tickets/{ticketId}` | One student's pass for one event | `eventId`, `eventTitle`, `userId`, `userName`, `status` (`valid` → `used`), `createdAt`, `checkedInAt` | The ticket's owner | Server only (Admin SDK) | A student taps RSVP |
+| 🏛️ `clubs/{clubId}` | A club's public page | Club profile details | Everyone | Club admins | A club is set up |
 
 > Tickets can **only** be created by the server, which is what makes overbooking and fake tickets impossible.
 
@@ -299,12 +301,15 @@ Cloud Firestore collections:
 
 ## 🔐 Security
 
-- 🔑 **Authentication:** Firebase Auth with email/password and Google sign-in
-- 👮 **Authorization:** role-based access (`student` / `clubAdmin`) on routes, API and database
-- 🧱 **Database rules:** `firestore.rules` stops users from editing others' data or promoting themselves to admin
-- 🪖 **HTTP hardening:** `helmet` security headers and a strict CORS origin
-- 🚦 **Rate limiting:** 100 requests per minute per IP on every `/api` route
-- 🤫 **Secret management:** `.env` files and `serviceAccountKey.json` are git-ignored and never committed
+| Layer | 🛡️ Protection | ⚙️ How | 🚫 Stops |
+|---|---|---|---|
+| 🔑 Authentication | Firebase Auth | Email/password and Google sign-in, verified ID tokens | Strangers using the API as someone else |
+| 👮 Authorization | Role-based access | `student` / `clubAdmin` checked on pages, API and database | Students opening admin tools or scanning tickets |
+| 🧱 Database | `firestore.rules` | Users edit only their own data; tickets are server-only | Self-promotion to admin, fake tickets |
+| 🔄 Consistency | Firestore transactions | Capacity and duplicate checks happen atomically | Overbooking and double tickets |
+| 🪖 HTTP | `helmet` + strict CORS | Security headers; only the app's own origin is allowed | Clickjacking, cross-site requests |
+| 🚦 Traffic | `express-rate-limit` | 100 requests per minute per IP on every `/api` route | Spam and brute-force attempts |
+| 🤫 Secrets | `.gitignore` | `.env` files and `serviceAccountKey.json` never reach GitHub | Leaked API keys |
 
 ---
 
@@ -314,15 +319,20 @@ Cloud Firestore collections:
   <img src="https://skillicons.dev/icons?i=react,vite,tailwind,js,html,css,nodejs,express,firebase,gcp,git,github,vercel&perline=13" alt="Tech stack icons" />
 </p>
 
-| Layer | Technology | Used for |
-|---|---|---|
-| 🖼️ Frontend | **React 19**, **Vite**, **React Router 7** | UI, fast dev server and builds, 24 routes |
-| 🎨 Styling | **Tailwind CSS v4**, **Framer Motion** | Theme tokens, responsive layout, animations and gestures |
-| 🧩 UI libraries | lucide-react, react-hot-toast, qrcode.react, html5-qrcode | Icons, notifications, QR generation and camera scanning |
-| ⚙️ Backend | **Node.js**, **Express**, helmet, cors, express-rate-limit | REST API and security |
-| 🔥 Auth & data | **Firebase Auth**, **Cloud Firestore**, firebase-admin | Accounts, roles, events and tickets |
-| 🤖 AI | **Google Gemini API** | Search, recommendations, writing, insights, Wrapped |
-| ☁️ Hosting | Vercel (client), Render / Railway (server) | Deployment |
+| Layer | Technology | 🏷️ Version | 🎯 Used for | 💡 Why this choice |
+|---|---|---|---|---|
+| 🖼️ UI | **React** | 19 | Components and pages | Huge ecosystem, fast re-renders |
+| ⚡ Build | **Vite** | 8 | Dev server and production builds | Near-instant reloads while coding |
+| 🧭 Routing | **React Router** | 7 | 24 pages, protected routes | Standard routing for React apps |
+| 🎨 Styling | **Tailwind CSS** | 4 | Layout, theme tokens, responsive design | Fast styling, theming with CSS variables |
+| 🎞️ Motion | **Framer Motion** | 14 | Animations, swipe gestures, bottom sheets | Smooth, app-like interactions |
+| 🧩 UI helpers | lucide-react, react-hot-toast | 1 / 2 | Icons and toast notifications | Lightweight and clean |
+| 🎟️ QR | qrcode.react, html5-qrcode | 4 / 2 | Generating and scanning QR passes | Works in the browser, no native app needed |
+| ⚙️ Server | **Node.js + Express** | 20+ / 5 | REST API | Same language (JavaScript) on both sides |
+| 🛡️ Security | helmet, cors, express-rate-limit | 8 / 2 / 8 | Headers, origins, rate limits | Battle-tested Express middleware |
+| 🔥 Data | **Firebase Auth + Firestore** | 13 (client), 14 (admin) | Accounts, roles, events, tickets | Managed auth, real-time NoSQL database |
+| 🤖 AI | **Google Gemini API** | Flash models | Search, recommendations, writing, insights | Fast, generous free tier, JSON output |
+| ☁️ Hosting | Vercel / Render / Railway | — | Deploying client and server | Free tiers, GitHub integration |
 
 ---
 
@@ -376,27 +386,29 @@ cp server/.env.example server/.env
 <details>
 <summary><b>📄 client/.env</b></summary>
 
-| Variable | Description |
-|---|---|
-| `VITE_FIREBASE_API_KEY` | Firebase web app config |
-| `VITE_FIREBASE_AUTH_DOMAIN` | 〃 |
-| `VITE_FIREBASE_PROJECT_ID` | 〃 |
-| `VITE_FIREBASE_STORAGE_BUCKET` | 〃 |
-| `VITE_FIREBASE_MESSAGING_SENDER_ID` | 〃 |
-| `VITE_FIREBASE_APP_ID` | 〃 |
+| Variable | Required? | 📝 Example | 📍 Where to find it |
+|---|:---:|---|---|
+| `VITE_FIREBASE_API_KEY` | For real accounts | `AIzaSy...` | Firebase → Project settings → Your apps → Web |
+| `VITE_FIREBASE_AUTH_DOMAIN` | For real accounts | `eventverse.firebaseapp.com` | 〃 |
+| `VITE_FIREBASE_PROJECT_ID` | For real accounts | `eventverse` | 〃 |
+| `VITE_FIREBASE_STORAGE_BUCKET` | Optional | `eventverse.appspot.com` | 〃 |
+| `VITE_FIREBASE_MESSAGING_SENDER_ID` | Optional | `1234567890` | 〃 |
+| `VITE_FIREBASE_APP_ID` | For real accounts | `1:1234567890:web:abc123` | 〃 |
+
+> Leave them empty to stay in **demo mode**.
 
 </details>
 
 <details>
 <summary><b>📄 server/.env</b></summary>
 
-| Variable | Default | Description |
-|---|---|---|
-| `PORT` | `5000` | API port |
-| `CLIENT_URL` | `http://localhost:5173` | Allowed CORS origin |
-| `FIREBASE_SERVICE_ACCOUNT` | `./serviceAccountKey.json` | Path to the Admin SDK key |
-| `GEMINI_API_KEY` | — | Free key from [Google AI Studio](https://aistudio.google.com/apikey) |
-| `GEMINI_MODEL` | `gemini-flash-latest` | Optional; auto-detected if unavailable |
+| Variable | Required? | Default | 📝 Description | 📍 Where to get it |
+|---|:---:|---|---|---|
+| `PORT` | No | `5000` | Port the API listens on | — |
+| `CLIENT_URL` | No | `http://localhost:5173` | The only website allowed to call the API (CORS) | Your Vercel URL in production |
+| `FIREBASE_SERVICE_ACCOUNT` | For real tickets | `./serviceAccountKey.json` | Path to the Firebase Admin key | Firebase → Service accounts |
+| `GEMINI_API_KEY` | For real AI | — | Turns on Gemini (otherwise offline AI is used) | Free from [Google AI Studio](https://aistudio.google.com/apikey) |
+| `GEMINI_MODEL` | No | `gemini-flash-latest` | Pin a model; auto-detected if unavailable | — |
 
 </details>
 
@@ -412,10 +424,10 @@ cd server && npm run dev
 ### 🧪 Try it in demo mode
 Without Firebase keys, sign-in works with **any email and a password of 6+ characters**:
 
-| Role | How | What you can try |
-|---|---|---|
-| 🎓 **Student** | Choose **I'm a Student** on the login screen | Feed, Vibe Search, RSVP, QR tickets, profile, badges, Wrapped |
-| 🧑‍💼 **Club Admin** | Choose **Club Admin** on the login screen | Everything above + Create Event, AI Writer, Dashboard, Scanner, Live Ops |
+| Role | How to sign in | 🔓 What you can try | 🔒 What's locked | ⏱️ Try this first |
+|---|---|---|---|---|
+| 🎓 **Student** | Choose **I'm a Student**, any email + 6+ character password | Feed, Vibe Search, RSVP, QR tickets, saved events, badges, profile, Wrapped | Dashboard, Create Event, Scanner | RSVP to an event and open your QR pass |
+| 🧑‍💼 **Club Admin** | Choose **Club Admin**, any email + 6+ character password | Everything above + Create Event, AI Writer, Dashboard, Scanner, Live Ops | Nothing | Create an event and tap **Write with AI** |
 
 > 📷 The scanner has a **Simulate scan** button, so you can test check-ins without a camera.
 
@@ -439,18 +451,18 @@ Without Firebase keys, sign-in works with **any email and a password of 6+ chara
 All `/api` routes are rate-limited (100 requests/min per IP). Protected routes need
 `Authorization: Bearer <Firebase ID token>`.
 
-| Method | Endpoint | Access | Description |
-|---|---|---|---|
-| `GET` | `/api/health` | 🌐 Public | Server, Firebase and AI status |
-| `POST` | `/api/events` | 🧑‍💼 Club admin | Create an event |
-| `POST` | `/api/events/:id/rsvp` | 🎓 Signed in | Claim a ticket (transactional, capacity-safe) |
-| `POST` | `/api/checkin` | 🧑‍💼 Club admin | Validate a scanned ticket |
-| `GET` | `/api/ai/status` | 🌐 Public | Whether Gemini is configured |
-| `POST` | `/api/ai/search` | 🌐 Public | Natural-language query → filters |
-| `POST` | `/api/ai/recommend` | 🌐 Public | Personalized picks with reasons |
-| `POST` | `/api/ai/write` | 🌐 Public | Event description + social captions |
-| `POST` | `/api/ai/feedback` | 🌐 Public | Sentiment and insight summary |
-| `POST` | `/api/ai/wrapped` | 🌐 Public | Wrapped persona and headline |
+| Method | Endpoint | Access | 📝 Description | 📥 Request body | 📤 Success response |
+|---|---|---|---|---|---|
+| `GET` | `/api/health` | 🌐 Public | Server, Firebase and AI status | — | `{ ok, firebase, ai }` |
+| `POST` | `/api/events` | 🧑‍💼 Club admin | Create an event | `title`, `startsAt`, `venue`, `capacity` (+ `category`, `description`, `price`, `posterUrl`) | `201` `{ id }` |
+| `POST` | `/api/events/:id/rsvp` | 🎓 Signed in | Claim a ticket (transactional, capacity-safe) | — | `201` `{ ticket }` |
+| `POST` | `/api/checkin` | 🧑‍💼 Club admin | Validate a scanned ticket | `ticketId`, `eventId` | `{ ok, message }` |
+| `GET` | `/api/ai/status` | 🌐 Public | Whether Gemini is configured | — | `{ ready }` |
+| `POST` | `/api/ai/search` | 🌐 Public | Natural-language query → filters | `query`, `today` | Filters |
+| `POST` | `/api/ai/recommend` | 🌐 Public | Personalized picks with reasons | `interests`, `liked`, `events` | Ranked picks |
+| `POST` | `/api/ai/write` | 🌐 Public | Event description + social captions | `title`, `category`, `venue`, `date`, `vibe`, `price`, `tone` | Description + captions |
+| `POST` | `/api/ai/feedback` | 🌐 Public | Sentiment and insight summary | `eventTitle`, `feedback` | Sentiment, themes, actions |
+| `POST` | `/api/ai/wrapped` | 🌐 Public | Wrapped persona and headline | `name`, `stats` | Persona + headline |
 
 <details>
 <summary><b>Example: RSVP to an event</b></summary>
@@ -502,45 +514,54 @@ A second scan of the same ticket returns `409 Ticket already used`.
 
 ## ☁️ Deployment
 
-| Part | Platform | Steps |
-|---|---|---|
-| 📱 Frontend | **Vercel** | Import the repo → set **Root Directory** to `client` → add the `VITE_FIREBASE_*` variables. `client/vercel.json` already handles page routing, and the site works in demo mode right away. |
-| ⚙️ Backend | **Render / Railway** | Root `server`, start command `npm start`, add the server variables, set `CLIENT_URL` to your Vercel URL, then add an `/api/*` rewrite in `client/vercel.json` pointing to the backend. |
+| Part | Platform | 🧭 Steps | 🔑 Environment variables | ✅ Result |
+|---|---|---|---|---|
+| 📱 Frontend | **Vercel** | Import the repo → set **Root Directory** to `client` → Deploy. `client/vercel.json` already handles page routing. | `VITE_FIREBASE_*` (optional) | A live `https://` link; works in demo mode right away |
+| ⚙️ Backend | **Render / Railway** | New web service → root `server` → start command `npm start` | `PORT`, `CLIENT_URL` (your Vercel URL), `FIREBASE_SERVICE_ACCOUNT`, `GEMINI_API_KEY` | A live API at `https://your-api/api/health` |
+| 🔗 Connect | **Vercel** | Add an `/api/*` rewrite in `client/vercel.json` pointing to the backend URL | — | The frontend's `/api` calls reach your server |
 
 ---
 
 ## ♿ Accessibility & Experience
 
-- 🎞️ **Reduce motion** setting that calms every animation
-- 🏷️ Labels on icon-only buttons for screen readers
-- ⌨️ Keyboard support: **Esc** closes sheets and dialogs
-- 📐 Safe-area support for phones with notches
-- 📲 **Add to Home Screen** support through the web app manifest
+| Feature | ⚙️ How | 👥 Who it helps |
+|---|---|---|
+| 🎞️ **Reduce motion** | A setting that calms every animation | People sensitive to motion |
+| 🏷️ **Screen-reader labels** | `aria-label` on icon-only buttons | Blind and low-vision users |
+| ⌨️ **Keyboard support** | **Esc** closes sheets and dialogs | Keyboard users |
+| 📐 **Safe areas** | Layouts respect notches and home bars | Modern phone users |
+| 📲 **Installable** | Web app manifest for Add to Home Screen | Anyone who wants an app-like experience |
+| 🌗 **Dark-first themes** | Dark backgrounds with bright accent colors | Late-night browsing, less eye strain |
 
 ---
 
 ## 🗺️ Roadmap
 
-- [x] One-tap RSVP with QR passes and door scanner
-- [x] Club dashboard, Live Event Ops and CSV export
-- [x] Five Gemini-powered AI features with offline fallback
-- [x] Six themes, including Thapar Maroon
-- [ ] Move demo event data fully into Firestore with real-time updates
-- [ ] Event poster uploads (Cloudinary / Firebase Storage)
-- [ ] Push notifications for reminders and club broadcasts
-- [ ] Waitlists and paid tickets
-- [ ] React Native mobile app
-- [ ] Pilot with student clubs at Thapar Institute of Engineering & Technology
+| Status | Feature | 💡 Why it matters |
+|:---:|---|---|
+| ✅ Done | One-tap RSVP with QR passes and door scanner | The core of the app |
+| ✅ Done | Club dashboard, Live Event Ops and CSV export | Gives clubs real control |
+| ✅ Done | Five Gemini-powered AI features with offline fallback | Smarter discovery and promotion |
+| ✅ Done | Six themes, including Thapar Maroon | Personality and campus pride |
+| 🔜 Next | Move demo event data fully into Firestore with real-time updates | Real events from real clubs |
+| 🔜 Next | Event poster uploads (Cloudinary / Firebase Storage) | Clubs can use their own artwork |
+| 🔜 Next | Push notifications for reminders and club broadcasts | Fewer missed events |
+| 💭 Later | Waitlists and paid tickets | Support sold-out and ticketed events |
+| 💭 Later | React Native mobile app | A true app-store experience |
+| 💭 Later | Pilot with student clubs at Thapar Institute of Engineering & Technology | Real users, real feedback |
 
 ---
 
 ## 📚 What I Learned
 
-- 🧩 Turning design mockups into a reusable, themeable component system
-- 🔐 Role-based auth and protected routing across the client, API and database rules
-- 🔄 Using transactions to keep ticketing correct when many people act at once
-- 🤖 Integrating an LLM safely: server-side keys, structured outputs and offline fallbacks
-- 📱 Building mobile-first interactions: gestures, bottom sheets and safe areas
+| Area | 📚 What I learned | 📍 Where in the code |
+|---|---|---|
+| 🧩 Components | Turning design mockups into a reusable, themeable component system | `client/src/components/` |
+| 🔐 Auth | Role-based auth and protected routes across client, API and database | `AuthContext.jsx`, `middleware/auth.js`, `firestore.rules` |
+| 🔄 Data | Using transactions so ticketing stays correct when many people act at once | `server/routes/events.js` |
+| 🤖 AI | Integrating an LLM safely: server-side keys, structured outputs, offline fallbacks | `server/lib/gemini.js`, `client/src/lib/ai.js` |
+| 📱 Mobile UX | Gestures, bottom sheets and safe areas | `Sheet.jsx`, `BottomNav.jsx` |
+| 🎨 Theming | Building 6 themes from CSS variables | `client/src/index.css`, `lib/themes.js` |
 
 ---
 
